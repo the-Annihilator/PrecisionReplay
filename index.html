@@ -4,251 +4,112 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PrecisionReplay — Precision Converting Measurement</title>
-    <meta name="description" content="Desktop vision software for precision web converting profile measurement and analysis. Replay, measure, and analyze with sub-pixel accuracy.">
+    <meta name="description" content="Desktop vision software for precision web converting profile measurement and analysis.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: #0a0a0f;
-            color: #e8e8ed;
-            line-height: 1.6;
-            min-height: 100vh;
-        }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0f; color: #e8e8ed; line-height: 1.6; min-height: 100vh; }
         .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-
-        /* Nav */
-        nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 24px; max-width: 1100px; margin: 0 auto;
-        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; max-width: 1100px; margin: 0 auto; }
         .logo { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: #fff; }
         .logo span { color: #6366f1; }
-
-        /* Hero */
-        .hero {
-            padding: 100px 0 80px;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            margin-bottom: 24px;
-        }
+        .hero { padding: 100px 0 80px; text-align: center; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 24px; }
         .hero h1 span { color: #6366f1; }
-        .hero p {
-            font-size: 1.15rem;
-            color: #888;
-            max-width: 640px;
-            margin: 0 auto 40px;
-        }
-        .hero-badge {
-            display: inline-block;
-            background: #1a1a2e;
-            border: 1px solid #2d2d4a;
-            padding: 6px 14px;
-            border-radius: 100px;
-            font-size: 0.8rem;
-            color: #6366f1;
-            margin-bottom: 20px;
-            letter-spacing: 0.02em;
-        }
+        .hero p { font-size: 1.15rem; color: #888; max-width: 640px; margin: 0 auto 40px; }
+        .hero-badge { display: inline-block; background: #1a1a2e; border: 1px solid #2d2d4a; padding: 6px 14px; border-radius: 100px; font-size: 0.8rem; color: #6366f1; margin-bottom: 20px; letter-spacing: 0.02em; }
         .hero-badge span { color: #888; }
-
-        /* Features */
-        .features {
-            padding: 80px 0;
-        }
-        .features h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 60px;
-            letter-spacing: -0.02em;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-        .card {
-            background: #12121a;
-            border: 1px solid #1e1e30;
-            border-radius: 16px;
-            padding: 32px;
-            transition: border-color 0.2s;
-        }
+        .features { padding: 80px 0; }
+        .features h2 { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 60px; letter-spacing: -0.02em; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .card { background: #12121a; border: 1px solid #1e1e30; border-radius: 16px; padding: 32px; transition: border-color 0.2s; }
         .card:hover { border-color: #2d2d4a; }
-        .card-icon {
-            width: 40px; height: 40px;
-            background: #1a1a2e;
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.2rem;
-            margin-bottom: 16px;
-        }
+        .card-icon { width: 40px; height: 40px; background: #1a1a2e; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 16px; }
         .card h3 { font-weight: 600; margin-bottom: 8px; }
         .card p { color: #888; font-size: 0.9rem; }
-
-        /* Waitlist */
-        .waitlist {
-            padding: 80px 0;
-            text-align: center;
-        }
-        .waitlist h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -0.02em;
-        }
+        .waitlist { padding: 80px 0; text-align: center; }
+        .waitlist h2 { font-size: 2rem; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em; }
         .waitlist p { color: #888; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
-        .waitlist form {
-            display: flex;
-            max-width: 440px;
-            margin: 0 auto;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .waitlist input {
-            flex: 1;
-            min-width: 220px;
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 1px solid #1e1e30;
-            background: #12121a;
-            color: #e8e8ed;
-            font-size: 0.95rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
+        .waitlist form { display: flex; max-width: 440px; margin: 0 auto; gap: 12px; flex-wrap: wrap; justify-content: center; }
+        .waitlist input { flex: 1; min-width: 220px; padding: 14px 18px; border-radius: 10px; border: 1px solid #1e1e30; background: #12121a; color: #e8e8ed; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
         .waitlist input:focus { border-color: #6366f1; }
-        .waitlist button {
-            padding: 14px 28px;
-            border-radius: 10px;
-            border: none;
-            background: #6366f1;
-            color: #fff;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
+        .waitlist button { padding: 14px 28px; border-radius: 10px; border: none; background: #6366f1; color: #fff; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
         .waitlist button:hover { background: #4f46e5; }
-
-        /* Status */
-        .status-bar {
-            text-align: center;
-            padding: 40px 0 80px;
-            font-size: 0.85rem;
-            color: #555;
-        }
-        .status-bar .dot {
-            display: inline-block;
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: #22c55e;
-            margin-right: 6px;
-            animation: pulse 2s ease-in-out infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-
-        /* Footer */
-        footer {
-            padding: 40px 0;
-            text-align: center;
-            border-top: 1px solid #1a1a2e;
-            color: #555;
-            font-size: 0.85rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 640px) {
-            .hero h1 { font-size: 2rem; }
-            .hero { padding: 60px 0 40px; }
-            .features { padding: 40px 0; }
-        }
+        .waitlist button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .msg { margin-top: 16px; font-size: 0.9rem; }
+        .msg.success { color: #22c55e; }
+        .msg.error { color: #ef4444; }
+        .status-bar { text-align: center; padding: 40px 0 80px; font-size: 0.85rem; color: #555; }
+        .status-bar .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        footer { padding: 40px 0; text-align: center; border-top: 1px solid #1a1a2e; color: #555; font-size: 0.85rem; }
+        @media (max-width: 640px) { .hero h1 { font-size: 2rem; } .hero { padding: 60px 0 40px; } .features { padding: 40px 0; } }
     </style>
 </head>
 <body>
-    <nav>
-        <div class="logo">Precision<span>Replay</span></div>
-    </nav>
-
+    <nav><div class="logo">Precision<span>Replay</span></div></nav>
     <section class="hero">
         <div class="container">
             <div class="hero-badge">Desktop app <span>·</span> Coming soon</div>
             <h1>Vision-powered measurement<br>for <span>precision converting</span></h1>
-            <p>
-                Replay your web profiles, measure with sub-pixel accuracy, and
-                analyze your converting lines with computer vision.
-            </p>
+            <p>Replay your web profiles, measure with sub-pixel accuracy, and analyze your converting lines with computer vision.</p>
         </div>
     </section>
-
     <section class="features">
         <div class="container">
             <h2>Built for precision converting</h2>
             <div class="grid">
-                <div class="card">
-                    <div class="card-icon">📐</div>
-                    <h3>Profile Replay</h3>
-                    <p>Load and replay web profiles with frame-accurate control. Step through every detail.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">🎯</div>
-                    <h3>Sub-pixel Measurement</h3>
-                    <p>Measure edges, gaps, and profiles with precision beyond pixel boundaries.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">📊</div>
-                    <h3>Analysis Tools</h3>
-                    <p>Track measurements over time, detect drift, and export data for your workflow.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">⚡</div>
-                    <h3>Real-time Pipeline</h3>
-                    <p>Computer vision pipeline optimized for industrial camera feeds and recorded media.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">🔬</div>
-                    <h3>Calibration</h3>
-                    <p>Calibrate to physical units using known references. Get real-world measurements.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">📁</div>
-                    <h3>Export & Report</h3>
-                    <p>Export measurement data, screenshots, and reports for QC documentation.</p>
-                </div>
+                <div class="card"><div class="card-icon">📐</div><h3>Profile Replay</h3><p>Load and replay web profiles with frame-accurate control. Step through every detail.</p></div>
+                <div class="card"><div class="card-icon">🎯</div><h3>Sub-pixel Measurement</h3><p>Measure edges, gaps, and profiles with precision beyond pixel boundaries.</p></div>
+                <div class="card"><div class="card-icon">📊</div><h3>Analysis Tools</h3><p>Track measurements over time, detect drift, and export data for your workflow.</p></div>
+                <div class="card"><div class="card-icon">⚡</div><h3>Real-time Pipeline</h3><p>Computer vision pipeline optimized for industrial camera feeds and recorded media.</p></div>
+                <div class="card"><div class="card-icon">🔬</div><h3>Calibration</h3><p>Calibrate to physical units using known references. Get real-world measurements.</p></div>
+                <div class="card"><div class="card-icon">📁</div><h3>Export & Report</h3><p>Export measurement data, screenshots, and reports for QC documentation.</p></div>
             </div>
         </div>
     </section>
-
-    <section class="waitlist">
+    <section class="waitlist" id="waitlist">
         <div class="container">
             <h2>Stay in the loop</h2>
             <p>Be the first to know when PrecisionReplay launches. No spam, just product updates.</p>
-            <form id="waitlist-form" action="#" method="POST">
-                <input type="email" name="email" placeholder="you@example.com" required>
-                <button type="submit">Get notified</button>
+            <form id="waitlist-form">
+                <input type="email" id="email" placeholder="you@example.com" required>
+                <button type="submit" id="submit-btn">Get notified</button>
             </form>
+            <div id="msg" class="msg"></div>
         </div>
     </section>
+    <div class="status-bar"><span class="dot"></span> Under development · Release TBD</div>
+    <footer><div class="container">&copy; 2026 PrecisionReplay</div></footer>
 
-    <div class="status-bar">
-        <span class="dot"></span> Under development · Release TBD
-    </div>
-
-    <footer>
-        <div class="container">
-            &copy; 2026 PrecisionReplay
-        </div>
-    </footer>
+    <script>
+        document.getElementById('waitlist-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const btn = document.getElementById('submit-btn');
+            const msg = document.getElementById('msg');
+            btn.disabled = true; btn.textContent = 'Submitting...';
+            msg.className = 'msg'; msg.textContent = '';
+            try {
+                const res = await fetch('/api/waitlist', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    msg.className = 'msg success'; msg.textContent = "You're on the list!";
+                    document.getElementById('email').value = '';
+                } else {
+                    msg.className = 'msg error'; msg.textContent = data.error || 'Something went wrong.';
+                }
+            } catch {
+                msg.className = 'msg error'; msg.textContent = 'Network error. Try again.';
+            } finally {
+                btn.disabled = false; btn.textContent = 'Get notified';
+            }
+        });
+    </script>
 </body>
 </html>
